@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width:700px;">
+  <h5>Challan #{{ record.id }}</h5>
+  <p class="text-muted">Issued: {{ record.date }}</p>
+  <hr>
+  <p><b>Vehicle:</b> {{ record.vehicle_number }}</p>
+  <p><b>Violation:</b> {{ record.violation_type }}</p>
+  <p><b>Location:</b> {{ record.location }}</p>
+  <p><b>Fine:</b> ₹{{ record.fine_amount }}</p>
+  <p><b>Status:</b> 
+    {% if record.status == 'Paid' %}
+    <span class="badge bg-success">Paid</span>
+    {% else %}
+    <span class="badge bg-warning text-dark">Unpaid</span>
+    {% endif %}
+  </p>
+  <div class="text-center">
+    <img src="{{ url_for('static', filename='qr_codes/' + record.vehicle_number + '.png') }}" class="img-thumbnail" width="180">
+    <div class="mt-3">
+      <a href="{{ url_for('public_status', vehicle_number=record.vehicle_number) }}" class="btn btn-outline-primary">Open Public View</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

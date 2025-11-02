@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block content %}
+<h4 class="mb-4">Add Violation</h4>
+
+<form action="{{ url_for('add_violation') }}" method="POST" class="card p-4">
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label class="form-label">Vehicle Number</label>
+      <input type="text" name="vehicle_number" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Violation Type</label>
+      <input type="text" name="violation_type" class="form-control" required>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+
+
+      <label class="form-label">Location</label>
+      <input type="text" name="location" class="form-control" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Date</label>
+      <input type="date" name="date" class="form-control" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Fine Amount (₹)</label>
+      <input type="number" name="fine_amount" class="form-control" required>
+    </div>
+  </div>
+
+  <div class="text-end">
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">Add Violation</button>
+  </div>
+</form>
+{% endblock %}
+

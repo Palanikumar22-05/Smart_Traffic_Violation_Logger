@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card mx-auto p-4" style="max-width:600px;">
+  <h4 class="text-center mb-3">Public Violation Status</h4>
+  {% for record in records %}
+  <p><b>Vehicle:</b> {{ record.vehicle_number }}</p>
+  <p><b>Violation:</b> {{ record.violation_type }}</p>
+  <p><b>Location:</b> {{ record.location }}</p>
+  <p><b>Date:</b> {{ record.date }}</p>
+  <p><b>Fine:</b> ₹{{ record.fine_amount }}</p>
+  <p><b>Status:</b>
+    {% if record.status == 'Paid' %}
+    <span class="badge bg-success">Paid</span>
+    {% else %}
+    <span class="badge bg-warning text-dark">Unpaid</span>
+    {% endif %}
+  </p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+
